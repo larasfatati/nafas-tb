@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAFAS-TB · Materi &amp; Latihan Soal</title>
+  <meta name="description" content="Materi ringkas TB airborne, kalkulator Wells-Riley, bank soal, dan generator soal GenAI.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <main class="dok">
+    <section class="glass hero">
+      <div style="font-size:2.4rem">📚</div>
+      <h1>Materi &amp; Latihan Soal NAFAS-TB</h1>
+      <p class="tagline">"Lihat yang tak terlihat: jejak droplet nuclei, dari satu batuk hingga satu kota."</p>
+      <p class="kecil">Epidemiologi Penyakit Menular · S1 Informatika Kesehatan, Universitas Sunan Gresik · Dosen: Fatati Larasati · <span id="cpmk-tahun"></span></p>
+      <details style="text-align:left"><summary><b>🎯 Capaian Pembelajaran (Sub-CPMK)</b></summary>
+        <ul class="cpmk">
+          <li>Mahasiswa mampu menjelaskan rantai penularan TB secara airborne (agen, droplet nuclei, pejamu, lingkungan) serta riwayat alamiah penyakit TB (infeksi laten → TB aktif).</li>
+          <li>Mahasiswa mampu menganalisis faktor lingkungan (ventilasi, kepadatan, durasi paparan) terhadap risiko penularan menggunakan model kuantitatif sederhana (Wells-Riley) dan model kompartemen (S-L-I-R).</li>
+          <li>Mahasiswa mampu menentukan prioritas investigasi kontak dan intervensi pengendalian TB berbasis data surveilans (termasuk peran sistem informasi seperti SITB).</li>
+        </ul></details>
+    </section>
+
+    <div class="tab-bar" data-tabs role="tablist">
+      <button data-tab="materi" class="aktif">📖 Materi</button>
+      <button data-tab="kalkulator">🧮 Lab Wells-Riley</button>
+      <button data-tab="latihan">📝 Latihan Soal</button>
+      <button data-tab="visual">🎲 Soal Visual 3D</button>
+      <button data-tab="glosarium">🔤 Glosarium &amp; Pustaka</button>
+    </div>
+
+    <section data-panel="materi">
+      <div class="glass"><div class="topik-grid" id="topik-grid"></div></div>
+      <article class="glass artikel" id="artikel"></article>
+    </section>
+
+    <section data-panel="kalkulator" hidden>
+      <div class="glass"><h2>🧮 Lab Kalkulator Wells-Riley</h2>
+        <p class="kecil">Ubah parameter dan lihat perhitungan langkah demi langkah. Rumus identik dengan Stasiun 3 (js/epi.js).</p>
+        <form id="kalk" onsubmit="return false"></form></div>
+    </section>
+
+    <section data-panel="latihan" hidden>
+      <div class="glass"><h2>📝 Latihan Soal</h2>
+        <div class="baris">
+          <label style="margin:0">Jumlah soal <select id="jumlah-bank" style="width:auto"><option>5</option><option selected>10</option><option>15</option></select></label>
+          <button class="btn" id="btn-bank">📦 Mulai dari bank soal</button>
+          <button class="btn btn-ghost" id="btn-bank-semua">📚 Semua 20 soal</button>
+          <button class="btn btn-oranye" id="btn-ai">🎲 Generate soal AI</button>
+        </div>
+        <p class="kecil">Soal AI dibangkitkan GenAI (level Bloom C2–C4). Tanpa API key, soal diambil dari bank offline.</p>
+        <div id="latihan-box" class="kartu"><p class="kecil">Pilih jenis latihan di atas.</p></div></div>
+    </section>
+
+    <section data-panel="visual" hidden>
+      <div class="glass"><h2>🎲 Soal Visual: Bandingkan 3 Ruangan</h2>
+        <div class="canvas3d" id="visual-3d"></div>
+        <div id="visual-teks" style="margin-top:10px"></div>
+        <button class="btn btn-oranye" id="btn-visual" style="margin-top:8px">🎲 Soal Baru</button></div>
+    </section>
+
+    <section data-panel="glosarium" hidden>
+      <div class="glass"><h2>🔤 Glosarium</h2><dl class="glosarium" id="glosarium"></dl></div>
+      <div class="glass"><h2>📑 Daftar Pustaka</h2><ol id="pustaka" class="kecil"></ol>
+        <p class="kecil">Semua fakta disusun mengacu pada pedoman WHO dan Kemenkes RI. Angka dalam simulasi adalah ilustrasi edukatif.</p></div>
+    </section>
+  </main>
+  <script type="module" src="js/materi.js"></script>
+</body>
+</html>

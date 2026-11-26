@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAFAS-TB · Rekap Dosen</title>
+  <meta name="description" content="Rekap hasil mahasiswa NAFAS-TB: impor file JSON, rata-rata interaksi, miskonsepsi tersering.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <style>
+    #drop { border: 2px dashed var(--garis); border-radius: 12px; padding: 18px; text-align: center; }
+    #drop.over { border-color: var(--langit); background: rgba(14,165,233,.12); }
+    .chart-box { position: relative; height: 280px; }
+  </style>
+</head>
+<body>
+  <main class="dok">
+    <section class="glass">
+      <h1>📊 Rekap Hasil Mahasiswa</h1>
+      <p class="kecil">NAFAS-TB · Epidemiologi Penyakit Menular · Dosen: Fatati Larasati. Data hanya diproses di browser ini (tidak diunggah ke server mana pun).</p>
+      <div id="drop">
+        <p>📂 Seret file <b>NAFAS-TB_*.json</b> ke sini (boleh banyak sekaligus), atau</p>
+        <label class="btn" style="display:inline-block;color:#fff">Pilih file JSON<input type="file" id="file" accept=".json,application/json" multiple hidden></label>
+      </div>
+      <div class="baris">
+        <button class="btn btn-ghost" id="btn-lokal">💾 Muat hasil dari perangkat ini</button>
+        <button class="btn btn-ghost" id="btn-csv">⬇️ Ekspor CSV</button>
+        <button class="btn btn-ghost" id="btn-kosong">🗑️ Kosongkan tabel</button>
+        <span class="kecil">Data dimuat: <b id="jumlah">0</b></span>
+      </div>
+    </section>
+    <section class="glass"><h2>Ringkasan kelas</h2><div id="ringkas"></div>
+      <div class="grid2">
+        <div><h3>Rata-rata per interaksi (A–E)</h3><div class="chart-box"><canvas id="chart-int"></canvas></div></div>
+        <div><h3>Miskonsepsi tersering</h3><p class="kecil" id="mis-kosong">Belum ada miskonsepsi tercatat.</p><div class="chart-box"><canvas id="chart-mis"></canvas></div></div>
+      </div>
+    </section>
+    <section class="glass"><h2>Tabel rekap</h2><div id="tabel"></div></section>
+  </main>
+  <script type="module" src="js/dosen.js"></script>
+</body>
+</html>

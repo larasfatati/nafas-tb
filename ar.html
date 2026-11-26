@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NAFAS-TB · Meja AR</title>
+  <meta name="description" content="Meja AR NAFAS-TB: taruh ruang mini penularan, paru & granuloma, dan soal AR GenAI di atas meja Anda.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body class="ar">
+  <video id="ar-video" playsinline muted autoplay></video>
+  <div id="ar-canvas-wrap"></div>
+
+  <!-- dom-overlay root untuk WebXR AR: UI tetap terlihat saat sesi AR -->
+  <div id="ar-overlay">
+    <div id="ar-hint" class="glass" style="display:none"></div>
+    <div class="ar-ui glass">
+      <div class="tab-bar" id="ar-tabs" role="tablist">
+        <button data-tab="ruang" class="aktif">🏠 Ruang Mini</button>
+        <button data-tab="paru">🫁 Paru &amp; Granuloma</button>
+        <button data-tab="soal">🎲 Soal AR GenAI</button>
+        <button id="btn-kembali" class="btn-ghost" title="Kembali ke menu mulai">⬅️</button>
+      </div>
+      <div id="ar-info" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="ar-start" id="ar-start">
+    <div class="glass">
+      <div class="ikon-tangan">🖐️📱</div>
+      <h2>Meja AR NAFAS-TB</h2>
+      <p>Taruh model 3D di atas meja Anda: <b>ruang mini penularan</b>, <b>paru &amp; granuloma</b>, dan <b>soal AR dari GenAI</b>.</p>
+      <ol class="kecil" style="text-align:left">
+        <li>Ketuk <b>Mulai AR</b> (Android dengan ARCore) atau <b>AR Kamera</b> (iPhone/perangkat lain).</li>
+        <li>Gerakkan ponsel perlahan untuk mendeteksi permukaan meja.</li>
+        <li>Ketuk layar saat lingkaran teal muncul untuk menaruh model, lalu ketuk bagian model untuk berinteraksi.</li>
+      </ol>
+      <p id="ar-info-dukung" class="kecil"></p>
+      <div class="baris" id="ar-tombol" style="justify-content:center">
+        <button class="btn btn-oranye" id="btn-kamera">📷 AR Kamera</button>
+        <button class="btn btn-ghost" id="btn-3d">🧊 Mode 3D saja</button>
+      </div>
+      <p class="kecil">Kamera hanya dipakai di perangkat Anda dan tidak direkam atau dikirim ke mana pun.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/ar.js"></script>
+</body>
+</html>

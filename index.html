@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NAFAS-TB · Taman NAFAS (VR)</title>
+  <meta name="description" content="NAFAS-TB: Laboratorium Imersif Epidemiologi Tuberkulosis (VR + AR + Generative AI). Lihat yang tak terlihat: jejak droplet nuclei, dari satu batuk hingga satu kota.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body class="halaman-3d">
+  <div id="loading" role="status" aria-live="polite">
+    <div class="logo">🫁</div>
+    <h1>NAFAS-TB</h1>
+    <p class="tagline" style="color:#99f6e4;font-style:italic;margin:0">"Lihat yang tak terlihat: jejak droplet nuclei, dari satu batuk hingga satu kota."</p>
+    <div class="load-bar" id="load-bar"><i></i></div>
+    <div id="load-teks" class="kecil">Memuat pustaka 3D…</div>
+    <div id="err-box"></div>
+    <noscript><div class="peringatan">Aplikasi ini membutuhkan JavaScript.</div></noscript>
+  </div>
+
+  <div id="scene-wrap"></div>
+  <div id="label-layer"></div>
+  <div id="hover-tip"></div>
+
+  <aside class="hud-kiri glass" id="hud" aria-label="Progres misi">
+    <div class="judul-misi">🧭 Misi Utama NAFAS <button class="btn btn-ghost btn-kecil hud-toggle" id="hud-toggle" aria-label="Tampilkan daftar stasiun">☰</button></div>
+    <div class="progress" id="hud-progress"><i style="width:0"></i></div>
+    <div class="kecil" id="hud-teks">0/7 stasiun</div>
+    <ul class="daftar-st" id="hud-daftar"></ul>
+    <div class="kecil hud-extra" style="margin-top:6px">⌨️ WASD jalan · seret = lihat · 1–7 teleport · Shift = lari</div>
+  </aside>
+
+  <section class="panel-st glass" id="panel-st" aria-live="polite">
+    <div class="ph"><h2 id="panel-judul">Stasiun</h2>
+      <div class="ph-aksi"><button id="panel-min" aria-label="Perkecil panel">▁</button><button id="panel-x" aria-label="Tutup panel">✕</button></div></div>
+    <div class="pb" id="panel-body"></div>
+  </section>
+
+  <div id="joystick" aria-label="Joystick berjalan"><i></i></div>
+  <div class="fab">
+    <button id="btn-next" title="Ke stasiun berikutnya" aria-label="Ke stasiun berikutnya">➜</button>
+    <button id="btn-pusat" title="Kembali ke Pos dr. Aira" aria-label="Kembali ke pusat">🏠</button>
+    <button id="btn-gyro" title="Aktifkan gyroscope" aria-label="Aktifkan gyroscope">📱</button>
+  </div>
+  <div id="vr-slot"></div>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    // Jika modul gagal dimuat (CDN diblokir, browser lama), tampilkan pesan ramah.
+    setTimeout(function () {
+      if (!window.__nafasSiap) {
+        var b = document.getElementById('err-box');
+        if (b && !b.innerHTML) { b.style.display = 'block'; b.innerHTML = '<div class="peringatan">Pemuatan lebih lama dari biasanya. Pastikan internet aktif (pustaka 3D dimuat dari CDN) dan gunakan Chrome/Edge/Safari terbaru. <a href="materi.html">Buka Materi &amp; Soal</a></div>'; }
+      }
+    }, 20000);
+  </script>
+</body>
+</html>
