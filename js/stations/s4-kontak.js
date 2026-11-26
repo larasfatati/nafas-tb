@@ -28,13 +28,13 @@ export function buat(ctx) {
 
   function build(g) {
     root = new THREE.Group(); g.add(root);
-    ctx.tulisPapan('Stasiun 4 · Investigasi Kontak', 'dr. Aira menyiapkan kasus baru dari lapangan. Klik setiap figur untuk membuka kartu kontak, lalu tentukan prioritasnya.');
+    ctx.tulisPapan('Stasiun 4 · Investigasi Kontak', 'Ibu Fatati menyiapkan kasus baru dari lapangan. Klik setiap figur untuk membuka kartu kontak, lalu tentukan prioritasnya.');
   }
 
   async function muatSkenario() {
     if (memuat) return;
     memuat = true;
-    el.innerHTML = UI.spinner('dr. Aira sedang menyusun kasus dari lapangan… 🗺️');
+    el.innerHTML = UI.spinner('Ibu Fatati sedang menyusun kasus dari lapangan… 🗺️');
     sk = await AI.buatSkenario();
     jumlahSkenario++;
     alokasi = {}; tindakan = {}; dipilih = null; hasilNilai = null;
@@ -195,7 +195,7 @@ export function buat(ctx) {
 
   function renderHasil() {
     const h = hasilNilai;
-    if (h.menunggu) return UI.spinner('dr. Aira membaca alasan Anda… 🧐');
+    if (h.menunggu) return UI.spinner('Ibu Fatati membaca alasan Anda… 🧐');
     const nama = (id) => sk.kontak.find((k) => k.id === id)?.nama || id;
     const lbl = { tinggi: '🔴 Tinggi', sedang: '🟠 Sedang', pantau: '⚪ Pantau' };
     return `<div class="kartu"><h4>📊 Hasil</h4>
@@ -203,7 +203,7 @@ export function buat(ctx) {
       <div class="tabel-wrap"><table><tr><th>Kontak</th><th>Pilihan Anda</th><th>Acuan</th><th>Tindakan acuan</th></tr>
       ${h.detail.map((d) => `<tr><td>${UI.esc(d.id)} ${UI.esc(nama(d.id))}</td><td>${lbl[d.pilih]} ${d.poin === 1 ? '✅' : d.poin ? '➖' : '❌'}</td><td>${lbl[d.kunci]}</td><td class="kecil">${UI.esc((sk.kunci.tindakan?.[d.id] || []).join(', '))}</td></tr>`).join('')}</table></div>
       ${h.catTind.length ? `<div class="peringatan">${h.catTind.map((x) => `• ${UI.esc(x)}`).join('<br>')}</div>` : ''}
-      <div class="info"><b>👩🏽‍⚕️ Umpan balik dr. Aira:</b> ${UI.esc(h.rubrik.umpan_balik)}${h.rubrik.miskonsepsi?.length ? `<br><b>Miskonsepsi:</b> ${h.rubrik.miskonsepsi.map(UI.esc).join('; ')}` : ''}${h.rubrik.saran_belajar ? `<br><b>Saran:</b> ${UI.esc(h.rubrik.saran_belajar)}` : ''}</div>
+      <div class="info"><b>👩🏽‍🏫 Umpan balik Ibu Fatati:</b> ${UI.esc(h.rubrik.umpan_balik)}${h.rubrik.miskonsepsi?.length ? `<br><b>Miskonsepsi:</b> ${h.rubrik.miskonsepsi.map(UI.esc).join('; ')}` : ''}${h.rubrik.saran_belajar ? `<br><b>Saran:</b> ${UI.esc(h.rubrik.saran_belajar)}` : ''}</div>
       <p class="kecil"><b>Pembahasan:</b> ${UI.esc(sk.kunci.pembahasan)}</p>
       <button class="btn btn-ghost" id="s4-baru">🎲 Skenario baru (latihan)</button></div>`;
   }

@@ -112,7 +112,7 @@ function renderTopik() {
   const t = TOPIK[topikAktif];
   const kata = t.isi.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   $('#artikel').innerHTML = `<h2>${t.ikon} ${topikAktif + 1}. ${t.judul}</h2><div class="kecil">±${kata} kata · ${Math.max(1, Math.round(kata / 200))} menit baca</div>${t.svg}${t.isi}<div class="tahukah">💡 <b>Tahukah Anda?</b> ${t.tahu}</div>
-    <div class="baris"><button class="btn btn-ghost btn-kecil" id="t-prev" ${topikAktif === 0 ? 'disabled' : ''}>⬅️ Sebelumnya</button><button class="btn btn-ghost btn-kecil" id="t-next" ${topikAktif === TOPIK.length - 1 ? 'disabled' : ''}>Berikutnya ➡️</button><button class="btn btn-ghost btn-kecil" id="t-aira">🤖 Diskusikan dengan dr. Aira</button></div>`;
+    <div class="baris"><button class="btn btn-ghost btn-kecil" id="t-prev" ${topikAktif === 0 ? 'disabled' : ''}>⬅️ Sebelumnya</button><button class="btn btn-ghost btn-kecil" id="t-next" ${topikAktif === TOPIK.length - 1 ? 'disabled' : ''}>Berikutnya ➡️</button><button class="btn btn-ghost btn-kecil" id="t-aira">🤖 Diskusikan dengan Ibu Fatati</button></div>`;
   $('#t-prev').onclick = () => { topikAktif--; renderTopik(); };
   $('#t-next').onclick = () => { topikAktif++; renderTopik(); };
   $('#t-aira').onclick = () => UI.bukaChat(`Kita sedang membahas "${t.judul}". Menurut Anda, poin terpenting dari topik ini apa? Ceritakan dengan bahasa Anda sendiri dulu 🙂`);

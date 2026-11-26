@@ -2,7 +2,7 @@
 
 > *"Lihat yang tak terlihat: jejak droplet nuclei, dari satu batuk hingga satu kota."*
 
-Media pembelajaran **VR + AR + Generative AI** untuk mata kuliah **Epidemiologi Penyakit Menular** (Airborne Disease: Tuberkulosis), S1 Informatika Kesehatan, Universitas Sunan Gresik. Dosen pengampu: **Fatati Larasati**.
+Media pembelajaran **VR + AR + Generative AI** untuk mata kuliah **Epidemiologi Penyakit Menular** (Airborne Disease: Tuberkulosis), S1 Informatika Kesehatan, Universitas Sunan Gresik. Dosen pengampu: **Fatati Larasati, S.KM., M.Epid.** (Dosen, Universitas Sunan Gresik). Tutor AI di dalam aplikasi berpersona **Ibu Fatati**.
 
 Aplikasi web statis: **tanpa build step, tanpa server, tanpa aset .glb**. Semua model 3D dibuat secara prosedural dengan Three.js.
 
@@ -36,7 +36,7 @@ Pustaka dimuat dari CDN dengan versi dikunci: Three.js **0.160.0** (import map) 
 
 ## 2. Mengaktifkan Generative AI (opsional)
 
-Tanpa pengaturan apa pun, **semua fitur tetap berjalan** memakai bank offline (12 skenario, 20 soal PG, 6 set soal visual, penilai rubrik heuristik, jawaban dr. Aira offline). Indikator di menu bar: `📦 Offline` atau `🤖 AI aktif (sisa kuota)`.
+Tanpa pengaturan apa pun, **semua fitur tetap berjalan** memakai bank offline (12 skenario, 20 soal PG, 6 set soal visual, penilai rubrik heuristik, jawaban Ibu Fatati offline). Indikator di menu bar: `📦 Offline` atau `🤖 AI aktif (sisa kuota)`.
 
 Buka **☰ Menu → ⚙️ Pengaturan AI** (atau klik indikator AI):
 
@@ -86,7 +86,7 @@ Kontrak proxy: aplikasi mengirim `POST {system, user, model?, json:true, tempera
 - Semua permintaan meminta **JSON murni** → di-parse → **divalidasi manual** (tipe, rentang: dimensi ruang 2–30 m, ACH 0–20, kontak 3–10) → bila gagal **coba ulang 1×** → bila tetap gagal **fallback ke bank offline**.
 - **Kunci soal kuantitatif selalu dihitung ulang** oleh `js/epi.js` (Wells-Riley). Bila kunci AI berbeda, aplikasi memakai hasil hitungannya dan mencatat di console.
 - Kunci prioritas skenario AI yang tidak konsisten diganti **kunci berbasis aturan** (`kunciAturan()` di `js/ai.js`).
-- Kuota **maks. 15 panggilan per sesi** browser. Pertanyaan keluhan medis pribadi ke dr. Aira diarahkan ke fasilitas kesehatan.
+- Kuota **maks. 15 panggilan per sesi** browser. Pertanyaan keluhan medis pribadi ke asisten Ibu Fatati diarahkan ke fasilitas kesehatan.
 
 ---
 
@@ -133,11 +133,11 @@ js/main.js              Scene, kontrol (WASD/mouse, sentuh/joystick/gyro, VR gaz
 js/stations/s1-agen.js … s7-uji.js   Satu file per stasiun
 js/ai.js                Lapisan GenAI: provider, prompt sistem, validasi JSON, retry, fallback, kuota
 js/epi.js               Wells-Riley, ACH, model S-L-I-R(+T), R efektif
-js/scenario-bank.js     Bank offline: 12 skenario, 20 soal, pre-test, 6 soal visual, profil pejamu, Aira offline, rubrik heuristik
+js/scenario-bank.js     Bank offline: 12 skenario, 20 soal, pre-test, 6 soal visual, profil pejamu, jawaban offline Ibu Fatati, rubrik heuristik
 js/data-tb.js           DATA_TB (angka surveilans + sumber)
 js/progress.js          Timer, skor, badge, log, localStorage, ekspor JSON
 js/world.js             Pustaka model 3D prosedural (manusia, ruangan, partikel, gauge, paru, basil, papan teks VR)
-js/ui.js                Menu bar, chat dr. Aira, pengaturan AI, toast/modal, suara WebAudio, TTS id-ID
+js/ui.js                Menu bar, chat asisten AI Ibu Fatati, pengaturan AI, toast/modal, suara WebAudio, TTS id-ID
 js/ar.js · js/materi.js · js/dosen.js   Logika halaman
 ```
 

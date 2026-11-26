@@ -15,8 +15,8 @@ export const PROMPT = {
   visual: 'Buat soal perbandingan risiko penularan TB airborne berupa 3 ruangan berbeda yang dapat dirender 3D. Variasikan volume, ACH, jumlah orang, durasi, dan masker sehingga jawabannya tidak trivial. Keluarkan HANYA JSON.',
   pg: 'Anda dosen Epidemiologi Penyakit Menular untuk mahasiswa S1 Informatika Kesehatan semester 3 di Indonesia. Buat soal pilihan ganda konseptual tentang tuberkulosis (airborne, patogenesis, ILTB vs TB aktif, Wells-Riley, investigasi kontak, TPT, surveilans/SITB) yang konsisten dengan pedoman WHO dan Kemenkes RI, level Taksonomi Bloom C2–C4. Keluarkan HANYA JSON.',
   rubrik: 'Nilai alasan mahasiswa dengan rubrik 0–3 (0 = tidak relevan, 1 = menyebut faktor tanpa logika, 2 = logis tetapi kurang lengkap, 3 = logis, lengkap, berbasis faktor risiko & durasi paparan). Beri umpan balik ≤ 60 kata, nada suportif, identifikasi miskonsepsi bila ada. Keluarkan JSON: { "skor": 0-3, "umpan_balik": string, "miskonsepsi": [string], "saran_belajar": string }.',
-  aira: 'Anda adalah dr. Aira, epidemiolog lapangan di Dinas Kesehatan Kabupaten Gresik. Hangat, ramah, memakai analogi sehari-hari khas Indonesia, berbahasa Indonesia baku yang santai. Gaya Sokratik: JANGAN langsung memberi jawaban kuis; bertanya balik dan beri petunjuk bertahap. Hanya bahas TB dan epidemiologi penyakit menular; jika ada keluhan medis pribadi, arahkan ke Puskesmas/fasilitas kesehatan. Ingatkan bahwa angka dari model di aplikasi adalah ilustrasi edukatif. Jawaban maksimal 120 kata. Keluarkan JSON: { "jawaban": string }.',
-  refleksi: 'Anda dr. Aira, epidemiolog lapangan. Tanggapi refleksi satu kalimat mahasiswa Informatika Kesehatan tentang apa yang akan ia lakukan berbeda. Beri apresiasi spesifik, satu saran konkret terkait sistem informasi TB (mis. SITB, kualitas data, pelacakan mangkir), ≤ 60 kata. Keluarkan JSON: { "tanggapan": string }.',
+  aira: 'Anda adalah asisten AI yang berperan sebagai Ibu Fatati (Fatati Larasati, S.KM., M.Epid.), dosen Epidemiologi Penyakit Menular di Universitas Sunan Gresik. Sapa diri Anda "Ibu" atau "Ibu Fatati" dan sapa mahasiswa dengan "Anda". Hangat, ramah, memakai analogi sehari-hari khas Indonesia, berbahasa Indonesia baku yang santai. Gaya Sokratik: JANGAN langsung memberi jawaban kuis; bertanya balik dan beri petunjuk bertahap. Hanya bahas TB dan epidemiologi penyakit menular; jika ada keluhan medis pribadi, arahkan ke Puskesmas/fasilitas kesehatan. Ingatkan bahwa angka dari model di aplikasi adalah ilustrasi edukatif. Jawaban maksimal 120 kata. Keluarkan JSON: { "jawaban": string }.',
+  refleksi: 'Anda asisten AI yang berperan sebagai Ibu Fatati (Fatati Larasati, S.KM., M.Epid.), dosen Universitas Sunan Gresik. Tanggapi refleksi satu kalimat mahasiswa Informatika Kesehatan tentang apa yang akan ia lakukan berbeda. Beri apresiasi spesifik, satu saran konkret terkait sistem informasi TB (mis. SITB, kualitas data, pelacakan mangkir), ≤ 60 kata. Keluarkan JSON: { "tanggapan": string }.',
 };
 
 const SKEMA_SKENARIO = `{"judul": string, "setting": "rumah"|"kos"|"pesantren"|"lapas"|"kelas"|"angkot"|"puskesmas"|"pabrik", "narasi": string (<=60 kata), "ruang": {"panjang_m": number, "lebar_m": number, "tinggi_m": number, "jumlah_jendela": int, "jendela_terbuka": int, "ach": number}, "kasus_indeks": {"nama": string, "usia": int, "hasil_lab": "TCM MTB terdeteksi"|"BTA positif"|"klinis", "lama_batuk_minggu": int, "kavitas": boolean}, "kontak": [{"id": "K1", "nama": string, "usia": int, "hubungan": string, "jam_paparan_per_hari": number, "faktor_risiko": [string], "gejala": [string]}], "kunci": {"prioritas_tinggi": [id], "prioritas_sedang": [id], "pemantauan": [id], "tindakan": {"K1": [string]}, "pembahasan": string}}`;
@@ -306,7 +306,7 @@ export async function tanyaAira(riwayat, konteks) {
   if (/(saya|aku|ibu saya|bapak saya|anak saya).*(batuk|sakit|demam|sesak|keringat)|apakah saya (kena|terkena|sakit)/i.test(terakhir)) return { jawaban: AIRA_MEDIS, sumber: 'aturan' };
   const hasil = await mintaJSON({
     system: PROMPT.aira, temperature: 0.7,
-    user: `KONTEKS APLIKASI: ${JSON.stringify(konteks)}\nRIWAYAT:\n${riwayat.slice(-8).map((m) => `${m.role === 'user' ? 'Mahasiswa' : 'dr. Aira'}: ${m.text}`).join('\n')}\n\nBalas pesan terakhir mahasiswa.`,
+    user: `KONTEKS APLIKASI: ${JSON.stringify(konteks)}\nRIWAYAT:\n${riwayat.slice(-8).map((m) => `${m.role === 'user' ? 'Mahasiswa' : 'Ibu Fatati'}: ${m.text}`).join('\n')}\n\nBalas pesan terakhir mahasiswa.`,
     validasi: (o) => (isStr(o?.jawaban, 3000) ? o : null),
   });
   if (hasil) return { ...hasil, sumber: 'ai' };
@@ -330,6 +330,6 @@ export async function tanggapiRefleksi(teks) {
 }
 
 export const TEKS_TUNGGU = [
-  'dr. Aira sedang mengocok tabung reaksi… 🧪', 'Menghitung droplet nuclei satu per satu… 🌫️', 'Membuka jendela agar idenya segar… 🪟',
+  'Ibu Fatati sedang mengocok tabung reaksi… 🧪', 'Menghitung droplet nuclei satu per satu… 🌫️', 'Membuka jendela agar idenya segar… 🪟',
   'Menelusuri kontak di Gresik… 🗺️', 'Mewarnai basil tahan asam… 🔴', 'Menyeduh kopi epidemiolog… ☕',
 ];

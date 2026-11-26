@@ -2,7 +2,7 @@
 // NAFAS-TB · js/scenario-bank.js
 // Bank cadangan OFFLINE: 12 skenario investigasi kontak, 20 soal PG,
 // pre-test, set soal visual 3 ruangan, profil pejamu (Stasiun 2),
-// basis pengetahuan dr. Aira (mode offline), dan penilai rubrik heuristik.
+// basis pengetahuan Ibu Fatati (mode offline), dan penilai rubrik heuristik.
 // DOSEN: tambah skenario baru dengan menyalin salah satu objek di SKENARIO.
 // =====================================================================
 
@@ -306,7 +306,7 @@ export const SOAL_VISUAL = [
 ];
 
 // ---------------------------------------------------------------------
-// Basis pengetahuan dr. Aira (mode offline, gaya Sokratik)
+// Basis pengetahuan Ibu Fatati (mode offline, gaya Sokratik)
 // ---------------------------------------------------------------------
 export const AIRA_OFFLINE = [
   { kunci: ['droplet nuclei', 'airborne', 'droplet', 'udara'], jawab: 'Pertanyaan bagus! Coba bayangkan asap obat nyamuk: partikelnya kecil, melayang lama, dan menyebar ke seluruh ruangan. Droplet nuclei 1–5 µm mirip itu. Menurutmu, kenapa ukuran kecil justru lebih berbahaya untuk paru-paru bagian dalam? 🤔' },
@@ -319,7 +319,7 @@ export const AIRA_OFFLINE = [
   { kunci: ['obat', 'oat', 'pengobatan', 'ro', 'resistan'], jawab: 'Pengobatan TB sensitif obat minimal 6 bulan. Kalau berhenti di tengah jalan, apa kemungkinan yang terjadi pada basil yang tersisa? Kaitkan dengan munculnya TB resistan obat (TB RO).' },
   { kunci: ['bcg', 'vaksin'], jawab: 'BCG sangat berguna mencegah TB berat (meningitis, milier) pada anak, tetapi perlindungannya pada dewasa terbatas. Jadi, apakah BCG cukup untuk menghentikan penularan di populasi dewasa? Apa yang dibutuhkan selain itu?' },
 ];
-export const AIRA_DEFAULT = 'Saya dr. Aira 👩🏽‍⚕️. Dalam mode offline saya punya jawaban terbatas, tetapi mari berpikir bersama: konsep mana yang sedang membingungkan, rantai penularan, ventilasi, investigasi kontak, model kota, atau surveilans? Ceritakan apa yang sudah Anda pahami dulu, nanti kita lanjutkan selangkah demi selangkah.';
+export const AIRA_DEFAULT = 'Ibu Fatati di sini 👩🏽‍🏫. Dalam mode offline Ibu punya jawaban terbatas, tetapi mari berpikir bersama: konsep mana yang sedang membingungkan, rantai penularan, ventilasi, investigasi kontak, model kota, atau surveilans? Ceritakan apa yang sudah Anda pahami dulu, nanti kita lanjutkan selangkah demi selangkah.';
 export const AIRA_MEDIS = 'Saya tidak bisa memberi diagnosis pribadi. Jika Anda atau orang terdekat batuk ≥2 minggu, demam, keringat malam, atau berat badan turun, segera periksa ke Puskesmas/fasilitas kesehatan terdekat. Pemeriksaan TB di Puskesmas gratis 🙏';
 
 // ---------------------------------------------------------------------

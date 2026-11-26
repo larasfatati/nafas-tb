@@ -1,7 +1,7 @@
 // =====================================================================
 // NAFAS-TB · js/ui.js
 // Kerangka UI bersama semua halaman: menu bar, laci menu, panel chat
-// dr. Aira, pengaturan AI, toast, modal, suara (WebAudio), TTS id-ID.
+// Ibu Fatati (asisten AI), pengaturan AI, toast, modal, suara (WebAudio), TTS id-ID.
 // =====================================================================
 import * as AI from './ai.js';
 import * as PG from './progress.js';
@@ -136,7 +136,7 @@ export function initShell({ halaman, konteks } = {}) {
     <a class="mb-btn${aktif('materi')}" href="materi.html">📚<span> Materi &amp; Soal</span></a>
     <a class="mb-btn${aktif('taman')}" href="index.html">🫁<span> Taman NAFAS</span></a>
     <a class="mb-btn${aktif('ar')}" href="ar.html">📱<span> Meja AR</span></a>
-    <button class="mb-btn" id="mb-aira">🤖<span> Tanya dr. Aira</span></button>
+    <button class="mb-btn" id="mb-aira">🤖<span> Tanya Ibu Fatati</span></button>
     <button class="mb-btn" id="mb-suara" aria-label="Suara">${pref.suara ? '🔊' : '🔇'}</button>
     <span class="mb-timer" id="mb-timer" title="Waktu misi">⏱️ <b>00:00</b></span>
     <span class="mb-ai" id="mb-ai" title="Status AI">…</span>`;
@@ -203,7 +203,7 @@ export function bukaPengaturanAI() {
   const s = AI.getSettings();
   const m = modal(`
     <h2>⚙️ Pengaturan AI</h2>
-    <p class="kecil">GenAI membangkitkan skenario kasus, soal visual 3D, menilai alasan, dan menjadi tutor dr. Aira. Tanpa pengaturan ini, aplikasi tetap berjalan penuh dengan bank offline.</p>
+    <p class="kecil">GenAI membangkitkan skenario kasus, soal visual 3D, menilai alasan, dan menjadi tutor berpersona Ibu Fatati. Tanpa pengaturan ini, aplikasi tetap berjalan penuh dengan bank offline.</p>
     <label>Provider
       <select id="ai-prov">
         <option value="gemini" ${s.provider === 'gemini' ? 'selected' : ''}>Google Gemini API</option>
@@ -230,18 +230,18 @@ export function bukaPengaturanAI() {
   $('#ai-uji', m.el).onclick = async () => {
     AI.saveSettings(baca());
     const out = $('#ai-hasil', m.el); out.innerHTML = spinner('Menghubungi provider…');
-    const r = await AI.mintaJSON({ system: 'Balas HANYA JSON.', user: 'Keluarkan {"ok": true, "pesan": "Halo dari dr. Aira"}', validasi: (o) => (o && o.ok ? o : null), temperature: 0 });
+    const r = await AI.mintaJSON({ system: 'Balas HANYA JSON.', user: 'Keluarkan {"ok": true, "pesan": "Halo dari Ibu Fatati"}', validasi: (o) => (o && o.ok ? o : null), temperature: 0 });
     out.innerHTML = r ? `✅ Terhubung: ${esc(r.pesan || 'OK')}` : '❌ Gagal. Periksa model, key, atau URL. Detail ada di console browser.';
   };
 }
 
 // ---------------------------------------------------------------------
-// Chat dr. Aira
+// Chat Ibu Fatati (asisten AI)
 // ---------------------------------------------------------------------
 function buatChat() {
-  const p = document.createElement('section'); p.className = 'chat glass'; p.id = 'chat'; p.setAttribute('aria-label', 'Chat dr. Aira');
+  const p = document.createElement('section'); p.className = 'chat glass'; p.id = 'chat'; p.setAttribute('aria-label', 'Chat Ibu Fatati (asisten AI)');
   p.innerHTML = `
-    <div class="chat-head"><span class="avatar">👩🏽‍⚕️</span><div><b>dr. Aira</b><div class="kecil">Epidemiolog lapangan · Dinkes</div></div><button class="modal-x" id="chat-x" aria-label="Tutup chat">✕</button></div>
+    <div class="chat-head"><span class="avatar">👩🏽‍🏫</span><div><b>Ibu Fatati</b><div class="kecil">Fatati Larasati, S.KM., M.Epid. · Dosen · Universitas Sunan Gresik</div><div class="kecil">🤖 Jawaban dibuat oleh asisten AI berpersona Ibu Fatati</div></div><button class="modal-x" id="chat-x" aria-label="Tutup chat">✕</button></div>
     <div class="chat-log" id="chat-log"></div>
     <div class="chat-cepat">
       <button data-q="Jelaskan lebih sederhana">🧸 Lebih sederhana</button>
@@ -253,7 +253,7 @@ function buatChat() {
   $('#chat-x').onclick = () => p.classList.remove('buka');
   $('#chat-form').onsubmit = (e) => { e.preventDefault(); const v = $('#chat-in').value.trim(); if (v) { $('#chat-in').value = ''; kirimChat(v); } };
   $$('.chat-cepat button', p).forEach((b) => { b.onclick = () => kirimChat(b.dataset.q); });
-  tambahPesan('aira', 'Halo! Saya dr. Aira 👋. Saya tidak akan langsung memberi jawaban kuis, tetapi kita bisa berpikir bersama. Mau mulai dari mana?');
+  tambahPesan('aira', 'Halo, saya Ibu Fatati 👋, dosen Epidemiologi Penyakit Menular Anda. Ibu tidak akan langsung memberi jawaban kuis, tetapi kita bisa berpikir bersama. Mau mulai dari mana?');
 }
 function tambahPesan(role, text) {
   const log = $('#chat-log'); if (!log) return;

@@ -2,7 +2,7 @@
 // NAFAS-TB · js/main.js
 // Taman NAFAS: inisialisasi scene, kontrol (desktop/mobile/VR gaze),
 // navigasi & penguncian stasiun, onboarding, pre-test, jejak cahaya,
-// petunjuk otomatis dr. Aira.
+// petunjuk otomatis Ibu Fatati (asisten AI).
 // =====================================================================
 import * as THREE from 'three';
 import { VRButton } from 'three/addons/webxr/VRButton.js';
@@ -117,15 +117,15 @@ function bangunLingkungan() {
     jalan.rotation.x = -Math.PI / 2; jalan.rotation.z = -a;
     jalan.position.set(Math.sin(a) * (RADIUS / 2 + 1), 0.03, -Math.cos(a) * (RADIUS / 2 + 1)); scene.add(jalan);
   }
-  // Pos dr. Aira di tengah
+  // Pos Ibu Fatati di tengah
   const pos = new THREE.Group();
   const lantai = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, 0.25, 8), W.mat(0x0f766e)); lantai.position.y = 0.12; pos.add(lantai);
   for (let i = 0; i < 4; i++) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3), W.mat(W.WARNA.kayu)); const a = (i / 4) * Math.PI * 2 + Math.PI / 4; t.position.set(Math.cos(a) * 2.2, 1.6, Math.sin(a) * 2.2); pos.add(t); }
   const atap = new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.6, 4), W.mat(W.WARNA.genteng)); atap.position.y = 3.8; atap.rotation.y = Math.PI / 4; pos.add(atap);
-  const aira = W.buatManusia({ usia: 32, baju: 0xffffff, nama: 'dr. Aira' }); aira.position.set(0, 0.25, 0); aira.userData.manusia.setMasker('tidak'); pos.add(aira);
+  const aira = W.buatManusia({ usia: 32, baju: 0xffffff, nama: 'Ibu Fatati' }); aira.position.set(0, 0.25, 0); aira.userData.manusia.setMasker('tidak'); pos.add(aira);
   const jas = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.75, 8), W.mat(0xf8fafc)); jas.position.y = 1.05; aira.add(jas);
-  const papan = W.labelSprite('🤖 Pos dr. Aira · klik untuk bertanya', { skala: 0.45 }); papan.position.y = 2.6; pos.add(papan);
-  W.jadikanInteraktif(aira, () => UI.bukaChat('Halo! Ada yang ingin didiskusikan? Ceritakan dulu apa yang sudah Anda pahami 🙂'), 'Tanya dr. Aira');
+  const papan = W.labelSprite('👩🏽‍🏫 Pos Ibu Fatati · klik untuk bertanya', { skala: 0.45 }); papan.position.y = 2.6; pos.add(papan);
+  W.jadikanInteraktif(aira, () => UI.bukaChat('Halo! Ada yang ingin didiskusikan? Ceritakan dulu apa yang sudah Anda pahami 🙂'), 'Tanya Ibu Fatati');
   scene.add(pos);
   // batu teleport 1–7 (berguna di VR)
   for (let i = 0; i < 7; i++) {
@@ -622,7 +622,7 @@ function mulaiAlur() {
 function formIdentitas() {
   const m = UI.modal(`
     <div class="hero"><div style="font-size:2.6rem">🫁</div><h2>NAFAS-TB</h2><p class="tagline">"Lihat yang tak terlihat: jejak droplet nuclei, dari satu batuk hingga satu kota."</p></div>
-    <p class="kecil">Laboratorium Imersif Epidemiologi Tuberkulosis · Epidemiologi Penyakit Menular · S1 Informatika Kesehatan, Universitas Sunan Gresik · Dosen: Fatati Larasati</p>
+    <p class="kecil">Laboratorium Imersif Epidemiologi Tuberkulosis · Epidemiologi Penyakit Menular · S1 Informatika Kesehatan, Universitas Sunan Gresik · Dosen: Fatati Larasati, S.KM., M.Epid.</p>
     <details><summary><b>🎯 Capaian pembelajaran</b></summary><ul class="cpmk kecil">
       <li>Menjelaskan rantai penularan TB secara airborne (agen, droplet nuclei, pejamu, lingkungan) dan riwayat alamiah TB (infeksi laten → TB aktif).</li>
       <li>Menganalisis faktor lingkungan (ventilasi, kepadatan, durasi paparan) dengan model Wells-Riley dan model kompartemen S-L-I-R.</li>

@@ -104,7 +104,7 @@ export function buat(ctx) {
     if (fase === 'refleksi') {
       el.innerHTML = `<h3>💭 Refleksi</h3><label>Lengkapi kalimat: <i>"Satu hal yang akan saya lakukan berbeda sebagai tenaga informatika kesehatan…"</i>
         <textarea id="s7-ref" maxlength="300">${UI.esc(PG.get().refleksi || '')}</textarea></label>
-        ${tanggapan ? `<div class="info">👩🏽‍⚕️ ${UI.esc(tanggapan)}</div><button class="btn" id="s7-akhir">🏁 Lihat hasil akhir</button>` : '<button class="btn" id="s7-kirim">📤 Kirim ke dr. Aira</button>'}`;
+        ${tanggapan ? `<div class="info">👩🏽‍🏫 <b>Ibu Fatati:</b> ${UI.esc(tanggapan)}</div><button class="btn" id="s7-akhir">🏁 Lihat hasil akhir</button>` : '<button class="btn" id="s7-kirim">📤 Kirim ke Ibu Fatati</button>'}`;
       el.querySelector('#s7-kirim')?.addEventListener('click', async () => {
         const t = el.querySelector('#s7-ref').value.trim();
         if (t.length < 10) { UI.toast('Tulis refleksi minimal satu kalimat.', 'warn'); return; }
@@ -166,7 +166,7 @@ export function buat(ctx) {
       <tr><th>Pre-test</th><td>${s.pretest ? `${s.pretest.skor}/${s.pretest.maks}` : '–'}</td><th>Post-test</th><td>${s.posttest ? `${s.posttest.skor}/${s.posttest.maks}` : '–'}</td></tr>
       <tr><th>Badge</th><td colspan="3">${s.badge.map(UI.esc).join(', ') || '–'}</td></tr></table>
       <p>Gresik, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-      <p style="margin-top:50px">Dosen Pengampu<br><br><br><b>Fatati Larasati</b></p></div>`;
+      <p style="margin-top:50px">Dosen Pengampu<br><br><br><b>Fatati Larasati, S.KM., M.Epid.</b><br>Dosen · Universitas Sunan Gresik</p></div>`;
     window.print();
   }
 

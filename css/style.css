@@ -77,7 +77,7 @@ textarea { min-height: 80px; resize: vertical; }
 .spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgba(148,163,184,.3); border-top-color: var(--teal-2); animation: putar 0.8s linear infinite; flex: none; }
 @keyframes putar { to { transform: rotate(360deg); } }
 
-/* ---------- Chat dr. Aira ---------- */
+/* ---------- Chat Ibu Fatati (asisten AI) ---------- */
 .chat { position: fixed; right: 8px; bottom: 8px; width: min(380px, calc(100vw - 16px)); height: min(520px, calc(100vh - 90px)); z-index: 70; display: none; flex-direction: column; padding: 0; overflow: hidden; }
 .chat.buka { display: flex; }
 .chat-head { display: flex; gap: 10px; align-items: center; padding: 12px; border-bottom: 1px solid var(--garis); position: relative; }
